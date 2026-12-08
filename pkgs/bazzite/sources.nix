@@ -26,23 +26,22 @@ let
   };
 in
 {
-  release = "44";
+  release = "45";
 
-  # Bazzite stable 44.20261012.1 (ghcr.io/ublue-os/bazzite:stable@sha256:5d49529c…).
   ogc = rec {
     flavor = "ogc";
     kernel = rec {
-      version = "7.2.9";
-      release = "ogc3.1.fc44";
+      version = "7.3.6";
+      release = "ogc4.1.fc45";
       modDirVersion = "${version}-${release}.x86_64";
-      # Vanilla source of the same upstream version, for kernelPackages tools.
+
       upstream = {
         url = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${version}.tar.xz";
-        hash = "sha256-tMXfvlGjZKbH8DhpIA+IyOH3dANTkAXxS3/GvJG42Lo=";
+        hash = "sha256-gYPUdadqD6/6ktbNUAr0IfWJ39AwCg8QYLuHXhHUVyM=";
       };
-      # ghcr.io/ublue-os/akmods:ogc-44-${modDirVersion}
-      # @sha256:eb2de16215cbbd38bca0b1929bbfac1b157312655cfa7e138d8d213fe077ef5e
-      akmods = layer "akmods" "e0282fd2bba3dd1f386c791c40c1d57b0dcc2b49586653a1a62659cb5859f7db";
+
+      akmods = layer "akmods"
+        "9015b1fdce23dc3f712725c0c3cab356cae89729ca073900ed0ed64127fe7cdb";
     };
 
     # Universal Blue's builds of NVIDIA's open kernel modules for this kernel,
